@@ -10,7 +10,8 @@
 - **Same app, same address, same $5.** [Her daughter's][lit] lit the drawing. [A stranger's copy][copy] didn't: the address carries a one-time stamp, and her daughter had used it.
 - **It works from a real wallet.** $5 from Varial's phone app, the Stellar Development Foundation's [own wallet][sdf], lit it too.
 - **Steal her phone, and all you can do with her money is pay her grocer,** up to [$20 a week][over]. Her phone can only pay people on her list, and here that's one person. We tried to [pay ourselves][thief]: refused. So were [163 other calls](scripts/doors.mjs) we asked the network about.
-- **Who it's for:** people who get money from their family or from an aid program. UNDP [piloted Stellar payments][undp] in The Gambia, where about 4 in 10 adults [can't read][gambia].
+- **Who it's for:** people who get money from their family or from an aid program. UNDP [piloted Stellar payments][undp] in The Gambia, where about 4 in 10 adults [can't read][gambia], and asks: "What literacy can we assume?" We paid a wallet opened from the code of the platform it used: with a stamp, it [lit up][sdplit]. The platform can't make stamps [yet](#who-its-for).
+- **Check it all with one command:** `node scripts/scene.mjs` plays the whole story on the test network in about a minute and prints the transaction of each payment and refusal.
 
 ## How to run
 
@@ -22,7 +23,7 @@ node server.mjs
 
 Open the address it prints (http://localhost:4320). The page makes its own test accounts on Stellar's test network, so there is nothing to set up. Without a connection, http://localhost:4320/?sim plays the same story as practice and sends nothing, so it leaves out the buttons of steps 2, 4 and 5 below. On this copy Elif's own phone is a second window, not a code to scan: a real phone can't reach your localhost.
 
-No browser at hand? `node scripts/scene.mjs` plays the whole story on the test network in about a minute and prints the transaction of each payment and refusal.
+No browser at hand? `node scripts/scene.mjs` plays the same story in the terminal.
 
 ## How it works
 
@@ -90,7 +91,7 @@ No framework, no build step: the browser loads `public/` as it is.
 
 **Families,** like the one on the page: someone works away from home and sends money to someone who can't read.
 
-**People paid by aid programs.** Two UNDP pilots, in The Gambia and in Haiti, paid people through the Stellar Disbursement Platform. UNDP [asks][undp]: "What literacy can we assume?"
+**People paid by aid programs.** Two UNDP pilots, in The Gambia and in Haiti, [paid people][undp] through the Stellar Disbursement Platform.
 
 Today the platform invites people [in writing][text]. The [contract wallets][embedded] it can open [take no memos][nomemo], and their page shows [one balance][page] under the organization's logo, whoever paid. With Inkling, people could draw a sign for whoever pays them: a daughter, a boss, an aid office.
 
