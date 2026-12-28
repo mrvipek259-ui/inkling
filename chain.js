@@ -297,7 +297,7 @@ export async function openApp() {
       .addOperation(
         S.Operation.pathPaymentStrictReceive({
           sendAsset: S.Asset.native(),
-          sendMax: (Number(path.source_amount) * 1.1).toFixed(7),
+          sendMax: "9000", // of the faucet's 10,000 lumens, which cost nothing: the price may move before our order gets there
           destination: app.address,
           destAsset: USDC,
           destAmount: TEST_DOLLARS,
