@@ -2,7 +2,7 @@
 
 **A wallet for people who can't read.** A mother makes one drawing for her daughter: a face, a flower, whatever she likes. When her daughter pays, it lights up. A stranger's message or payment leaves it dark.
 
-**Try it:** [live page], a one-minute demo in your browser. It runs on Stellar's test network: no real money, nothing to install.
+**Try it:** [live page], a one-minute demo in your browser. It runs on Stellar's test network: no real money, nothing to install. **Watch it:** [the whole story in 93 seconds][video].
 
 ![A mother makes a drawing for her daughter. The daughter taps it to send $5, and it lights up on her mother's phone. A stranger copies the payment: it stays dark. A thief with the mother's phone can only pay her grocer.](docs/inkling.webp)
 
@@ -127,6 +127,7 @@ We wrote no contract: OpenZeppelin did, and all four were already on the test ne
 [MIT](LICENSE)
 
 [live page]: https://mrvipek259-ui.github.io/inkling/
+[video]: https://youtu.be/-2Ucqixe4lM
 [ipa]: https://poverty-action.org/sites/default/files/2026-07/Kenya-2025-Financial-Consumer-Protection-Survey-FCPS.pdf#page=63
 [lit]: https://horizon-testnet.stellar.org/transactions/a3806b7d87db22c6da5a48f0cc40299ea247ca9c3410497489c09e843c5a1e71/effects?order=desc&limit=1
 [copy]: https://horizon-testnet.stellar.org/transactions/915e45837605433d0f29cfc34ae1865bc97808673b6f419bef3836512a558263/effects?order=desc&limit=1
