@@ -310,9 +310,11 @@ test("on its worst day so far the faucet took half a minute. It may take twice a
   assert.ok((await seconds(chain.openApp())) < 75);
 });
 
-test("the test dollars may cost a little more by the time our order gets there", async () => {
-  const net = network({ dearer: 1.08 });
-  assert.equal(net.balance((await chain.openApp()).address), 105n * DOLLAR);
+test("the test dollars may cost much more by the time our order gets there: others buy them in the same seconds", async () => {
+  for (const dearer of [1.08, 1.5, 12]) {
+    const net = network({ dearer });
+    assert.equal(net.balance((await chain.openApp()).address), 105n * DOLLAR);
+  }
 });
 
 // Her phone pays
