@@ -31,7 +31,7 @@ export async function theMessage() {
   scene("open", "mother");
   caption("Elif, your daughter, left a voice message.");
   place("open", { who: elif });
-  words("A text says Elif sent money. Is it true?", "You can't read, so you can't tell. Tap Elif's voice message.");
+  words("A text says Elif sent money. Is it true?", "You can't read, so it looks like this. Tap Elif's voice message.");
   if (onKeys) wait(calm.matches ? 0 : 800).then(() => handOver(voice)); // back at the start; her phone has to come up first
   arrive(voice);
   idle(() => run.opening || openAccounts());

@@ -5,7 +5,7 @@ import { calm, settle, wait } from "../time.js";
 import { noButtons, relabel } from "./buttons.js";
 import { byId } from "./visit.js";
 
-const SENTENCE = /([^.?\s][^.?]*[.?])/, TOGETHER = /(…[A-Z2-7]{4}|You can't read, so you can't tell\.|Tap Elif's voice message\.|A neighbor reads it to her\.|same address, same \$5\.|If the light comes on, your next lie works\.|(?:same|your) \$5|Send test USDC, 50 cents or more\.|Her phone is listening\.|You have neither\.|That's all of it\.|Every dollar (?:went|would go) to her grocer\.)/;
+const SENTENCE = /([^.?\s][^.?]*[.?])/, TOGETHER = /(…[A-Z2-7]{4}|You can't read, so it looks like this\.|Tap Elif's voice message\.|A neighbor reads it to her\.|same address, same \$5\.|If the light comes on, your next lie works\.|(?:same|your) \$5|Send test USDC, 50 cents or more\.|Her phone is listening\.|You have neither\.|That's all of it\.|Every dollar (?:went|would go) to her grocer\.)/;
 export const span = (textContent) => Object.assign(document.createElement("span"), { textContent });
 /** The heading gets a span for each sentence, the text under it one for whatever should not be split between lines. The end of an address is a stamp here too. */
 const put = (line, text) => line.replaceChildren(...text.split(line.id === "big" ? SENTENCE : TOGETHER).map((part, i) => (i % 2 ? (part[0] === "…" ? stamped(part) : span(part)) : part)));
