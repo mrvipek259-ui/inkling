@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://soroban-testnet.stellar.org https://soroban-rpc.testnet.stellar.gateway.fm https://horizon-testnet.stellar.org https://friendbot.stellar.org; base-uri 'none'; form-action 'none'" />
+    <title>Inkling: a wallet for people who can't read</title>
+    <meta name="description" content="She can't read. This light means her daughter paid." />
+    <meta name="theme-color" content="#40323f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Inkling" />
+    <meta property="og:title" content="She can't read. This light means her daughter paid." />
+    <meta property="og:description" content="She drew her daughter Elif once. The drawing lights up when the money is Elif's. A stranger's message or payment leaves it dark." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:url" content="https://mrvipek259-ui.github.io/inkling/" />
+    <meta property="og:image" content="https://mrvipek259-ui.github.io/inkling/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Two phones with the same drawing. A stranger's lie leaves it dark. Elif's money lights it up." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2340323f'/%3E%3Ccircle cx='16' cy='10' r='4.2' fill='%23ffb257'/%3E%3Cpath d='M16 17.5v7' stroke='%23f3e4c9' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="preload" as="image" href="art/paper-dim.webp" />
+    <link rel="stylesheet" href="style/page.css" />
+    <link rel="stylesheet" href="style/cover.css" />
+    <link rel="stylesheet" href="style/buttons.css" />
+    <link rel="stylesheet" href="style/phones.css" />
+    <link rel="stylesheet" href="style/stranger.css" />
+    <link rel="stylesheet" href="style/proof.css" />
+    <link rel="stylesheet" href="style/how.css" />
+    <link rel="stylesheet" href="style/laptop.css" />
+    <link rel="stylesheet" href="style/upright.css" />
+    <link rel="stylesheet" href="style/sideways.css" />
+    <link rel="stylesheet" href="style/elif.css" />
+    <link rel="stylesheet" href="style/calm.css" />
+    <script src="start.js"></script>
+  </head>
+  <body data-scene="cover">
+    <div class="wall" aria-hidden="true">
+      <canvas id="dusk"></canvas>
+      <canvas id="night"></canvas>
+      <canvas id="lamp"></canvas>
+      <canvas id="embers"></canvas>
+    </div>
+
+    <header>
+      <a class="mark" href="."><span class="unseen">Inkling</span><span aria-hidden="true">Inkl<i>ı</i>ng</span></a>
+      <button id="sound" type="button" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4L12 18.6V5.4L7.4 9.5z" /><path class="waves" d="M15.4 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2" /><path class="cross" d="M15.6 9.6l5 5m0-5-5 5" /></svg>
+        <span>Sound on</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="cover" id="cover">
+        <p class="kind">A wallet for people who can't read</p>
+        <h1><span>She can't read.</span> <span>This light means</span> <span>her daughter paid.</span></h1>
+        <p class="gist"><span>She drew her daughter Elif once.</span> <span>The&nbsp;drawing lights up when the money is Elif's.</span> <span>A&nbsp;stranger's message or payment leaves it dark.</span></p>
+        <div class="go">
+          <button class="main" id="begin" type="button"><span>Try it as her mother</span></button>
+          <button class="quiet" id="ask" type="button"><span>How it works</span></button>
+        </div>
+        <p class="terms real"><span>One-minute demo<i> on Stellar's test network</i>.</span> <span>No real money, nothing to install.</span></p>
+        <p class="terms sim"><span>One-minute demo in practice mode.</span> <span>Nothing is sent to the network.</span></p>
+        <p class="terms missing"><span>Part of this page didn't arrive.</span> <span>Press a button to load it again.</span></p>
+        <p class="late">Part of this page didn't arrive. Reload it to try again.</p>
+      </section>
+
+      <section class="words">
+        <p class="you">You are <b id="role">her mother</b></p>
+        <div aria-live="polite" id="say">
+          <h1 id="big">A text says Elif sent money. Is it true?</h1>
+          <p id="small"><span>You can't read, so you can't tell.</span> <span>Tap Elif's voice message.</span></p>
+          <p class="aside" id="source" hidden>In a 2025 survey in Kenya, this lie was <a href="https://poverty-action.org/sites/default/files/2026-07/Kenya-2025-Financial-Consumer-Protection-Survey-FCPS.pdf#page=63" target="_blank" rel="noopener">the most common trick</a>.</p>
+          <p class="aside" id="whoever" hidden>Whoever has this link can light her picture. It's only for this test.</p>
+        </div>
+      </section>
+
+      <section class="stage" id="stage" aria-label="The phones">
+        <div class="phone payer" id="elif" inert>
+          <div class="glass">
+            <p class="app">Elif's money app</p>
+            <button class="tile" id="tap" type="button" aria-label="Your mother's drawing for you. Tap it to send her $5."><canvas></canvas></button>
+            <p class="sum">$5</p>
+            <p class="to">to <span id="to-elif">…</span></p>
+          </div>
+          <i class="edge" data-lamp></i>
+          <p class="under">Elif, working abroad</p>
+        </div>
+
+        <div class="phone payer" id="stranger" data-pane="lie" inert>
+          <div class="glass">
+            <div class="pane" data-is="lie">
+              <p class="app">New message</p>
+              <p class="draft" id="draft">Elif sent you $50 by mistake. Please send it back.</p>
+              <button class="send" id="lie" type="button">Send it</button>
+            </div>
+            <div class="pane" data-is="copy">
+              <p class="app">The same money app</p>
+              <div class="tile code"><p id="code" aria-hidden="true"></p><small>the address Elif used</small></div>
+              <p class="sum">$5</p>
+              <p class="to">to <span id="to-stranger">…</span></p>
+              <button class="send" id="copy" type="button">Send the copy</button>
+            </div>
+            <div class="pane" data-is="key">
+              <div class="tile mug"><canvas id="mug" role="img" aria-label="Your face: a cap, a mask, eyes that look away"></canvas></div>
+              <button class="try" type="button" data-try="take">Send $5 to myself</button>
+              <button class="try" type="button" data-try="join">Add me to her list</button>
+              <button class="try" type="button" data-try="shop">Pay her grocer $5</button>
+            </div>
+          </div>
+          <i class="edge" data-lamp></i>
+          <p class="under" id="holder">A stranger</p>
+        </div>
+
+        <!-- Only on the cover: her phone a second time, when the money is Elif's. -->
+        <div class="phone" id="paid">
+          <div class="glass"><canvas id="shining" role="img" aria-label="Her phone: her drawing of Elif shines, and five coins lie under it"></canvas></div>
+          <i class="rim"></i>
+          <p class="under"><b>Elif's money.</b> It lights up.</p>
+        </div>
+
+        <div class="phone" id="mother">
+          <div class="glass">
+            <img class="paper" src="art/paper-dim.webp" alt="" />
+            <canvas id="day"></canvas>
+            <canvas id="sheet"></canvas>
+            <canvas id="ink" role="img" aria-label="A sheet of paper to draw on" aria-hidden="true"></canvas>
+            <canvas id="halo"></canvas>
+            <canvas id="fuse"></canvas>
+            <canvas id="tray"></canvas>
+            <div class="bank note gone" id="note" role="img" aria-label="The stranger's message on her phone, in letters nobody can read"></div>
+            <div class="thread" id="thread">
+              <div class="bank" role="img" aria-label="A message from a bank, in letters nobody can read"></div>
+              <button class="voice" id="voice" type="button" aria-label="Your daughter's voice message. Play it.">
+                <i class="round"></i>
+                <span class="wave" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="claim" id="claim">
+              <canvas id="liar" role="img" aria-label="A stranger with a mask"></canvas>
+              <p class="by">A stranger</p>
+              <p class="says"><span>Elif sent you $50</span> <span>by mistake. Please</span> <span>send it back.</span></p>
+            </div>
+          </div>
+          <i class="rim" data-lamp></i>
+          <p class="under" id="caption"><b>A stranger's lie.</b> It stays dark.</p>
+        </div>
+
+        <div class="invite" id="invite" hidden>
+          <svg class="qr" id="invite-code" role="img" aria-label="A code for your phone's camera. It opens Elif's money app there."></svg>
+          <p><button class="quiet" id="invite-link" type="button">Copy the link</button> or send it to a friend.</p>
+        </div>
+
+        <canvas id="air" aria-hidden="true"></canvas>
+        <div class="flying" id="flying" aria-hidden="true" hidden><canvas></canvas></div>
+        <div class="letter" id="letter" aria-hidden="true" hidden><p class="draft"></p><div class="bank"></div></div>
+
+        <table class="pair" id="pair" hidden>
+          <thead>
+            <tr>
+              <th scope="col"><canvas id="shot-lit" role="img" aria-label="Her screen after Elif's payment: five coins, and the drawing is lit"></canvas><span id="who-lit">Elif</span></th>
+              <td></td>
+              <th scope="col"><canvas id="shot-dark" role="img" aria-label="Her screen after the stranger's payment: five coins, and the drawing is dark"></canvas><span id="who-dark">A stranger</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-cell="from"></td><th scope="row">App</th><td data-cell="from"></td></tr>
+            <tr><td data-cell="to"></td><th scope="row">To</th><td data-cell="to"></td></tr>
+            <tr><td data-cell="amount"></td><th scope="row">Amount</th><td data-cell="amount"></td></tr>
+            <tr class="stamp"><td data-cell="stamp"></td><th scope="row">Stamp</th><td data-cell="stamp"></td></tr>
+          </tbody>
+          <tfoot>
+            <tr id="links" hidden><td></td><td></td><td></td></tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <section class="fool" id="fool" hidden>
+        <div class="slip warm">
+          <h2 id="next-title" aria-live="polite"><span class="now">The next address from Elif's phone: lights up once</span><span></span><span></span></h2>
+          <svg class="qr" id="next-code" role="img" aria-label="The same address as a code"></svg>
+          <code id="next"></code>
+          <p id="next-hint"></p>
+          <button type="button" data-copy="next">Copy</button>
+          <button id="fresh" type="button" hidden>New code</button>
+        </div>
+        <div class="slip">
+          <h2>Her plain address: never lights up</h2>
+          <code id="plain"></code>
+          <button type="button" data-copy="plain">Copy</button>
+        </div>
+      </section>
+
+      <div class="acts" id="acts"></div>
+
+      <div class="notes">
+        <p id="varial" hidden>We also paid from a real wallet app, Varial. It&nbsp;lit&nbsp;up.</p>
+        <p id="practice"><span>Real payments on Stellar's test network.</span> <span>The money app is our test wallet.</span></p>
+      </div>
+    </main>
+
+    <dialog id="how" aria-labelledby="how-title">
+      <div class="top">
+        <h2 id="how-title">How it works</h2>
+        <button class="close" type="button" data-close>Close</button>
+      </div>
+      <div class="page">
+        <ol class="steps">
+          <li>
+            <canvas id="step-drawn" role="img" aria-label="A sheet of paper with her drawing for Elif on it"></canvas>
+            <p>She makes one drawing for Elif.</p>
+          </li>
+          <li>
+            <div class="mini">
+              <p class="app">Elif's money app</p>
+              <canvas id="step-app" role="img" aria-label="The same drawing"></canvas>
+              <p class="sum">$5</p>
+              <p class="to" id="step-to">to WBQ4…<b class="stamped">7KXA</b></p>
+            </div>
+            <p>Elif's phone puts a <span>one-time</span> stamp in the payment.</p>
+          </li>
+          <li>
+            <canvas id="step-lit" role="img" aria-label="Her phone: the drawing shines, and five coins lie under it"></canvas>
+            <p>Her phone finds the stamp. The drawing lights up.</p>
+          </li>
+        </ol>
+        <p class="else">No stamp, a used stamp, or just a message: it stays dark.</p>
+        <section>
+          <h3>The stamp</h3>
+          <p>The two phones share the drawing and a secret once: Elif's phone scans a code on her mother's. If she is far away, someone her mother trusts sends her a link. Keep that link private. Whoever opens it could light the drawing, too. Whoever changes it on its way could get Elif's money.</p>
+          <p>From the two, Elif's phone mixes a new stamp for every payment: a number inside the address. Right, unused, 50 cents or more: the drawing lights up. Anything else: the money arrives, the light stays off. It goes out when she puts her phone down, or when more money comes. So an old light can't back up a new lie.</p>
+          <p>Why a drawing, not a photo? It can be anything, and it's her own sign for Elif. In a <a href="https://www.passwordresearch.com/papers/paper293.html" target="_blank" rel="noopener">2009 study</a> of picture logins, people's own doodles worked better than their own photos.</p>
+          <p class="moved">Asking for money back that was never sent: in a 2025 survey in Kenya, <a href="https://poverty-action.org/sites/default/files/2026-07/Kenya-2025-Financial-Consumer-Protection-Survey-FCPS.pdf#page=63" target="_blank" rel="noopener">the most common trick</a>.</p>
+          <p>Why not look at the sender? A shared money app pays for everyone from one account, so Elif and a stranger look the same.</p>
+          <p>Why not just call Elif? She may not pick up. Her voice message can say she paid. It can't show that the money came, or which payment is hers.</p>
+        </section>
+        <section>
+          <h3>Her wallet</h3>
+          <p>Her wallet is a standard OpenZeppelin account on the network. The key on her phone can only pay the people on her list, here her grocer, up to $20 a week. Someone new needs two other keys together: Elif's, and her lock, which a real app would keep behind her fingerprint.</p>
+          <p>The network protects her wallet. The light protects the cash in her hand: a lie could still get that.</p>
+          <p>Addresses that carry a number (W…) came to Stellar on November 23, 2026. Elif's phone makes the address, and any app that accepts it can pay. We tried Varial, the Stellar foundation's wallet. Memos won't do: contracts can't take one.</p>
+          <p>Aid programs can pay people with the Stellar Disbursement Platform. It opens wallets like hers and invites their owners in writing. We paid one. Without a stamp, <a href="https://horizon-testnet.stellar.org/transactions/b6884f92076537894ab96430aac3b9e311930fac28d19faebaff2169250a88e4/effects?order=desc&amp;limit=1" target="_blank" rel="noopener">it stays dark</a>. With a stamp, <a href="https://horizon-testnet.stellar.org/transactions/bcfd96d8e5f9d0f72938ee32cb855137e6dd83745c6cc7dd4fbe1e0aa78b9dbb/effects?order=desc&amp;limit=1" target="_blank" rel="noopener">it lights up</a>.</p>
+        </section>
+      </div>
+    </dialog>
+
+    <!-- What an invite opens on another phone: Elif's money app. start.js decides which of the two pages shows. -->
+    <section class="own" id="own" aria-label="Elif's money app">
+      <p class="bar"><b>Shared money app</b> <span>our test wallet</span></p>
+      <div class="told" id="told" aria-live="polite">
+        <h1 id="told-big">You're Elif, working abroad.</h1>
+        <p id="told-small">Your mother drew this. Tap it to send her $5.</p>
+      </div>
+      <div class="room">
+        <button class="tile ready" id="send" type="button" aria-label="Your mother's drawing for you. Tap it to send her $5."><canvas id="sheet-own"></canvas></button>
+      </div>
+      <p class="bill" id="bill"><b>$5</b> <span class="to">to <span id="bill-to">…</span></span></p>
+      <div class="ways" id="ways" aria-live="polite"><p>Getting your test money…</p></div>
+      <p class="truth" id="truth">Stellar's test network, test money.</p>
+      <canvas id="out" aria-hidden="true"></canvas>
+    </section>
+
+    <noscript><p class="noscript">This page needs JavaScript.</p></noscript>
+  </body>
+</html>

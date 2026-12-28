@@ -1,0 +1,14 @@
+{
+  "name": "inkling",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A wallet for people who can't read: a mother makes one drawing for her daughter, and it lights up when her daughter pays.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test --test-timeout=20000 --test-force-exit \"test/*.test.mjs\"",
+    "test:page": "node --test --test-timeout=600000 --test-force-exit test/page.mjs"
+  }
+}

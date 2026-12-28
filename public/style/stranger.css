@@ -1,0 +1,173 @@
+/* The lie: a message, as it looks to someone who can read */
+.draft {
+  width: 246px;
+  padding: 18px 20px 20px;
+  font-size: max(23px, calc(14px / var(--k)));
+  font-weight: 500;
+  line-height: 1.32;
+  text-wrap: pretty; /* no last word on a line of its own */
+  color: #2a2230;
+}
+
+.pane .draft,
+.letter {
+  background: #d5d0d3;
+  border-radius: 22px 22px 6px 22px;
+}
+
+.pane .draft {
+  margin: auto 0 10px;
+}
+
+.draft.gone {
+  opacity: 0;
+}
+
+[data-is="lie"] .send {
+  margin-bottom: 30px;
+}
+
+.letter {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  transform-origin: 0 0;
+  pointer-events: none;
+  box-shadow: 0 18px 40px rgb(8 4 12 / 0.5);
+}
+
+.letter > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.letter .bank {
+  padding: 14px 16px 16px;
+}
+
+.letter svg + svg {
+  margin-top: 7px;
+}
+
+/* The key: his own face, and three ways to try his luck */
+.mug {
+  margin: 0 0 6px;
+}
+
+.mug canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+#mug.away {
+  opacity: 0;
+}
+
+#mug.slipped {
+  transform: rotate(-4deg) scale(0.96);
+}
+
+.try {
+  width: 232px;
+  min-height: max(62px, calc(45px / var(--s)));
+  margin-top: 10px;
+  padding: 0 8px;
+  font: 700 23px/1 var(--display);
+  text-wrap: balance;
+  font-stretch: condensed;
+  color: var(--cold);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1.5px rgb(201 202 214 / 0.4);
+  transition: opacity 0.25s, background 0.2s, color 0.2s;
+}
+
+.try:hover {
+  box-shadow: inset 0 0 0 1.5px var(--cold);
+}
+
+.try:is(.next, .held) {
+  color: #16161f;
+  background: var(--cold);
+  box-shadow: none;
+}
+
+.try[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.try.held {
+  opacity: 1;
+  background: #9fa1b1;
+}
+
+/* No room for his face: only the buttons, in page pixels */
+.tight .mug {
+  display: none;
+}
+
+.tight [data-is="key"] {
+  padding-top: calc(10px / var(--s)); /* the glass is round up there */
+}
+
+.tight .try {
+  width: calc(100% - 28px / var(--s));
+  padding: 0;
+  min-height: calc(50px / var(--s));
+  margin-top: calc(8px / var(--s));
+  font-size: calc(20px / var(--s));
+  border-radius: calc(12px / var(--s));
+}
+
+.tight.follow.low .try {
+  min-height: calc(45px / var(--s));
+  margin-top: calc(6px / var(--s));
+}
+
+.hushing #stranger {
+  transition: opacity 0.2s;
+}
+
+/* While her screen changes between the one drawing and her list */
+#ink,
+#tray {
+  transition: opacity 0.2s;
+}
+
+.turning > .glass > :is(#ink, #tray) {
+  opacity: 0;
+}
+
+#air {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.flying {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  width: 232px;
+  height: 232px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #a59887;
+  box-shadow: 0 24px 50px rgb(8 4 12 / 0.5);
+}
+
+.flying canvas {
+  width: 100%;
+  height: 100%;
+}

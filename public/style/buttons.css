@@ -1,0 +1,202 @@
+/* Nothing to press is there all at once. What the ledger has to show comes and goes with the words. */
+.acts > :not(.proof) {
+  animation: show 0.3s;
+}
+
+/* Lit paper is for pressing. */
+.main {
+  min-height: 58px;
+  padding: 0 28px 1px;
+  font: 700 24px/1 var(--display);
+  font-stretch: condensed;
+  color: var(--ink);
+  background: var(--c3) url("../art/paper-lit.webp") 50% 46% / 170% auto;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgb(255 236 196 / 0.55), 0 6px 40px rgb(255 160 70 / 0.26);
+  transition: filter 0.2s, transform 0.15s, box-shadow 0.3s, opacity 0.4s;
+}
+
+.main:hover {
+  filter: brightness(1.05) saturate(1.06);
+  box-shadow: inset 0 0 0 1px rgb(255 236 196 / 0.75), 0 6px 54px rgb(255 160 70 / 0.42);
+}
+
+/* Where a stranger or a thief is at work nothing is warm, not even the button. */
+:is([data-scene="stranger"], [data-scene="steal"]) .main {
+  color: #16161f;
+  background: var(--cold);
+  box-shadow: none;
+}
+
+.main:active {
+  transform: translateY(2px) scale(0.99);
+}
+
+.main:disabled {
+  color: var(--faint);
+  background: rgb(10 6 14 / 0.24);
+  box-shadow: inset 0 0 0 1px rgb(243 229 204 / 0.16);
+  cursor: default;
+  filter: none;
+}
+
+a.main {
+  display: inline-grid;
+  place-content: center;
+  text-decoration: none;
+}
+
+.quiet {
+  min-height: 44px;
+  border-radius: 4px;
+  font-size: 17px;
+  color: var(--soft);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, currentColor 55%, transparent);
+  text-underline-offset: 5px;
+  transition: color 0.3s;
+}
+
+a.quiet {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* One line about it, close under the label. It may reach under its neighbours, so it isn't pressed itself. */
+.quiet:has(small) {
+  position: relative;
+}
+
+.quiet > small {
+  position: absolute;
+  left: 0;
+  top: calc(50% + 14px);
+  font-size: 15px;
+  line-height: 19px;
+  white-space: nowrap;
+  color: var(--faint);
+  pointer-events: none;
+}
+
+.acts:has(.quiet > small) {
+  margin-bottom: 14px;
+}
+
+/* It begins a row, so that there is always room for its line. */
+.acts:has(.quiet > small)::after {
+  content: "";
+  flex: 0 0 100%;
+  margin-bottom: -6px; /* an empty row has a gap, too */
+}
+
+.quiet:has(small),
+.quiet:has(small) ~ .quiet {
+  order: 1;
+}
+
+.quiet:disabled {
+  color: var(--faint);
+  text-decoration-color: transparent;
+  cursor: default;
+}
+
+.quiet:hover:enabled {
+  color: var(--c2);
+  text-decoration-color: currentColor;
+}
+
+/* A larger thing to try: a sheet with a drawing on it. One takes a row of its own. */
+.choice {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 116px;
+  margin: 0 max(0px, 100% - 520px) 4px 0;
+  padding: 0 14px 0 24px;
+  overflow: hidden;
+  text-align: left;
+  color: color-mix(in oklab, var(--ink) 86%, var(--c3));
+  background: var(--c3) url("../art/paper-lit.webp") 50% 46% / 130% auto;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgb(255 236 196 / 0.55), 0 6px 40px rgb(255 160 70 / 0.26);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.3s;
+}
+
+.choice b {
+  display: block;
+  margin-bottom: 7px;
+  font: 800 29px/1 var(--display);
+  color: var(--ink);
+  font-stretch: condensed;
+  letter-spacing: -0.01em;
+}
+
+.choice > span {
+  padding: 8px 0;
+}
+
+.choice small {
+  display: block;
+  font-size: 17px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.choice canvas {
+  flex: none;
+  width: 116px;
+  height: 116px;
+  margin-bottom: -6px;
+}
+
+.choice:hover {
+  box-shadow: inset 0 0 0 1px rgb(255 236 196 / 0.75), 0 6px 54px rgb(255 160 70 / 0.42);
+}
+
+/* The thief's has no lamp behind it. */
+.choice.cold {
+  color: #34343f;
+  background: var(--cold);
+  box-shadow: none;
+}
+
+.choice.cold b {
+  color: #16161f;
+}
+
+.choice.cold:hover {
+  background: #dcdde6;
+}
+
+.choice:active {
+  transform: translateY(2px) scale(0.99);
+}
+
+/* What the ledger has to show for it. The way out beside it keeps its place, whatever comes there. */
+.proof {
+  min-height: 44px;
+  font-size: 17px;
+  line-height: 44px;
+  color: var(--faint);
+}
+
+[data-scene="steal"] .acts {
+  align-content: start;
+}
+
+/* What is true on every screen. It has its own place under everything else, so nothing ever runs beneath it. */
+.notes {
+  align-self: end;
+  padding: 18px 0 max(16px, env(safe-area-inset-bottom));
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--soft);
+  transition: color 0.3s;
+}
+
+.notes span {
+  display: inline-block;
+}

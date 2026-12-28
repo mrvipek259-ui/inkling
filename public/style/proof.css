@@ -1,0 +1,401 @@
+/* Both payments, side by side */
+
+.stage:has(.pair:not([hidden])) {
+  display: grid;
+  place-items: center;
+}
+
+.pair {
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 18px;
+  z-index: 2;
+}
+
+/* What stood here leaves first, where it stands. Then the table and what to press come to light where they will stay. */
+.clearing .phone,
+:is(.clearing, .hushing) :is(.you, .acts, .fool, .invite, .pair, .notes p) {
+  opacity: 0 !important;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+/* The line under everything stands elsewhere where the words reach further. So it goes, too, and comes back. */
+.notes p {
+  transition: opacity 0.35s;
+}
+
+:is(.pair, .fool, #fresh, #varial),
+[data-scene="pair"] .acts {
+  animation: show 0.35s;
+}
+
+.pair canvas {
+  display: block;
+  width: clamp(150px, min(15vw, 31svh), 214px);
+  aspect-ratio: 282 / 400;
+  margin: 0 auto 24px;
+  border-radius: 24px;
+  outline: 7px solid #17111a;
+}
+
+#shot-lit {
+  box-shadow: 0 0 0 8.5px rgb(255 205 140 / 0.65), 0 0 110px 34px rgb(255 156 66 / 0.34);
+}
+
+#shot-dark {
+  box-shadow: 0 0 0 8.5px rgb(255 240 220 / 0.14), 0 30px 60px rgb(8 4 12 / 0.5);
+}
+
+.pair thead th {
+  font-weight: 600;
+  padding: 0 14px 16px;
+}
+
+.pair tbody th {
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--faint);
+}
+
+.pair tbody td {
+  letter-spacing: 0.02em;
+}
+
+.pair tbody :is(td, th) {
+  padding: 8px 14px;
+  border-top: 1px solid color-mix(in oklab, var(--c2) 18%, transparent);
+}
+
+.stamp td {
+  font: 800 30px/1.05 var(--display);
+  font-stretch: condensed;
+  letter-spacing: 0;
+}
+
+.stamp td:first-child {
+  color: var(--c3);
+}
+
+.stamp td:last-child {
+  color: #a9aabd;
+}
+
+.pair a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  color: var(--soft);
+  text-underline-offset: 4px;
+}
+
+/* Two addresses to try her phone with */
+
+[data-scene="fool"] #say {
+  margin-right: calc(-1 * min(12vw, 170px)); /* a sentence to a line, as wide as the addresses */
+}
+
+[data-scene="pair"] .notes {
+  margin-right: calc(-1 * min(9vw, 130px)); /* the two pictures stand well apart from the words */
+}
+
+[data-scene="pair"] h1 {
+  margin-right: calc(-1 * min(4vw, 62px));
+}
+
+[data-scene="fool"] main {
+  grid-template-rows: clamp(72px, 50svh - 310px, 225px) auto auto auto minmax(auto, 1fr);
+}
+
+[data-scene="pair"] main {
+  grid-template-rows: clamp(56px, 50svh - 333px, 225px) auto auto auto minmax(auto, 1fr);
+}
+
+/* A low window: one line for the sentence, with room above it for a second, so that nothing below moves when it changes. */
+@media (min-height: 521px) and (max-height: 790px) and (min-aspect-ratio: 11/10) {
+  [data-scene="fool"] main {
+    grid-template-rows: clamp(62px, 56svh - 314px, 110px) auto auto auto minmax(auto, 1fr);
+  }
+
+  [data-scene="fool"] #say {
+    margin-right: calc(-1 * min(16vw, 240px));
+  }
+
+  [data-scene="fool"] #big {
+    display: grid;
+    align-content: end;
+    min-height: calc(2em * var(--lead));
+  }
+
+  [data-scene="fool"] #small {
+    max-width: none;
+    margin-top: 12px;
+    font-size: 17px;
+  }
+
+  [data-scene="fool"] .fool {
+    margin-top: 18px;
+  }
+
+  [data-scene="fool"] .acts {
+    margin-top: 16px;
+  }
+
+  [data-scene="fool"] .notes {
+    padding-top: 10px;
+  }
+}
+
+@media (min-height: 521px) and (max-height: 690px) and (min-aspect-ratio: 11/10), (min-height: 521px) and (max-height: 790px) and (max-width: 1100px) and (min-aspect-ratio: 11/10) {
+  [data-scene="fool"] #big {
+    font-size: 44px;
+  }
+}
+
+@media (min-height: 691px) and (max-height: 790px) and (max-width: 1100px) and (min-aspect-ratio: 11/10) {
+  [data-scene="fool"] main {
+    grid-template-rows: clamp(62px, 56svh - 327px, 103px) auto auto auto minmax(auto, 1fr);
+  }
+}
+
+@media (min-height: 521px) and (max-height: 640px) and (min-aspect-ratio: 11/10) {
+  [data-scene="fool"] #big {
+    font-size: 40px;
+  }
+
+  [data-scene="fool"] #small {
+    margin-top: 6px;
+    font-size: 16px;
+  }
+
+  [data-scene="fool"] .fool {
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  #next {
+    font-size: 14px;
+  }
+
+  #next-hint {
+    font-size: 16px;
+  }
+
+  [data-scene="fool"] .acts {
+    margin-top: 12px;
+  }
+}
+
+/* A low window has room for one line: both sentences fit on it. */
+@media (min-height: 521px) and (max-height: 690px) and (min-width: 861px) {
+  [data-scene="fool"] main {
+    grid-template-rows: clamp(66px, 34svh - 134px, 100px) auto auto auto minmax(auto, 1fr);
+  }
+
+  [data-scene="fool"] #big {
+    display: block;
+    min-height: 0;
+    font-size: min(2.9vw, 42px);
+  }
+
+  [data-scene="fool"] #big span {
+    display: inline;
+  }
+}
+
+:is([data-scene="fool"], [data-scene="invite"]) .you {
+  display: none;
+}
+
+.is-lit :is(.slip code, .notes, .quiet) {
+  color: var(--c2);
+}
+
+.is-lit .slip .stamped {
+  color: #fff3dc;
+}
+
+.fool {
+  display: grid;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+/* Only one phone stands here, so the addresses and the buttons may reach further: over the stage, which has nothing to press now. */
+[data-scene="fool"] :is(.fool, .acts, .notes) {
+  margin-right: calc(-1 * min(12vw, 175px));
+}
+
+[data-scene="fool"] .phone {
+  pointer-events: none;
+}
+
+[data-scene="fool"] .acts {
+  column-gap: min(26px, 1.6vw);
+}
+
+[data-scene="fool"] .main {
+  padding-inline: min(28px, 2vw);
+}
+
+.slip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  row-gap: 6px;
+}
+
+.slip > * {
+  transition: opacity 0.35s, color 0.3s, box-shadow 0.3s;
+}
+
+.slip > .turning {
+  opacity: 0;
+  transition: opacity 0.16s, color 0.3s, box-shadow 0.3s;
+}
+
+.slip h2 {
+  grid-column: 1 / -1;
+  font: 600 17px/1.3 var(--text);
+  text-wrap: balance;
+}
+
+/* All it can say lies in the same place, so what stands under it never moves. */
+.warm h2 {
+  display: grid;
+}
+
+.warm h2 > * {
+  grid-area: 1 / 1;
+  align-self: end;
+  transition: opacity 0.3s;
+}
+
+.warm h2 > :not(.now) {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0s 0.2s;
+}
+
+.warm h2.turning > * {
+  transition: none;
+}
+
+.slip code {
+  margin-right: 14px;
+  font: 500 15px/1.4 var(--text);
+  letter-spacing: 0.02em;
+  word-break: break-all;
+  text-wrap: balance;
+  color: var(--faint);
+}
+
+.slip .stamped {
+  display: inline-block; /* the stamp stays in one piece */
+  transition: color 0.3s;
+}
+
+.slip button {
+  min-width: 72px;
+  padding: 0 14px;
+  min-height: 44px;
+  font: 700 19px/1 var(--display);
+  font-stretch: condensed;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--c2) 46%, transparent);
+}
+
+#fresh {
+  margin-left: 8px;
+}
+
+.slip button:hover {
+  box-shadow: inset 0 0 0 1.5px var(--c2);
+}
+
+/* Codes for a phone's camera: dark ink on light paper, never the other way round */
+.qr {
+  display: block;
+  background: #f8eedb;
+  border-radius: 10px;
+  shape-rendering: crispEdges;
+}
+
+.qr path {
+  fill: var(--ink);
+}
+
+.fool:not(.coded) .qr,
+#next-hint:empty {
+  display: none;
+}
+
+/* The code on the left, and next to it the address it stands for and what to do with both */
+.coded .warm {
+  grid-template: auto auto 1fr auto / auto auto minmax(0, 1fr);
+  align-items: start;
+  row-gap: 8px;
+}
+
+.coded .qr {
+  grid-area: 2 / 1 / 5 / 2;
+  margin-right: 22px;
+}
+
+.coded :is(#next, #next-hint) {
+  grid-column: 2 / 4;
+  margin-right: 0;
+}
+
+#next-hint {
+  font-size: 17px;
+  line-height: 1.35;
+  text-wrap: balance;
+  color: var(--soft);
+}
+
+.coded .warm button {
+  grid-row: 4; /* they stay at the end of the code, whether or not there is a hint above them */
+}
+
+.coded #fresh {
+  justify-self: start;
+}
+
+/* Her other address: two even lines, and the button right next to them */
+.coded .slip:not(.warm) {
+  grid-template-columns: fit-content(330px) auto;
+  justify-content: start;
+}
+
+/* The code that makes another phone Elif's, held up beside her mother's */
+.invite {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(calc(var(--x) - 50%), calc(var(--y) - 50%));
+  transition: transform 0.9s var(--glide), opacity 0.45s, visibility 0s 0.9s;
+  animation: arrive 0.6s var(--glide);
+}
+
+.invite .qr {
+  border-radius: 14px;
+  box-shadow: 0 26px 44px -8px rgb(8 4 12 / 0.5), 0 70px 120px -20px rgb(8 4 12 / 0.55);
+}
+
+.invite p {
+  height: 58px;
+  padding-top: 8px;
+  font-size: 17px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--soft);
+}
+
+.invite.gone {
+  transform: translate(calc(var(--x) - 50% - 120px), calc(var(--y) - 50%));
+  opacity: 0;
+  visibility: hidden;
+}
