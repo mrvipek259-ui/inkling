@@ -1,0 +1,396 @@
+/* A phone on its side: the words and what to press on the left, all of the height for the phones. */
+@media (max-height: 520px) and (min-aspect-ratio: 11/10) and (min-width: 621px) {
+  main {
+    grid-template-rows: 62px auto auto auto minmax(auto, 1fr);
+  }
+
+  header {
+    justify-content: flex-start;
+    gap: 20px;
+    padding-top: 6px;
+  }
+
+  #sound span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  #sound {
+    min-width: 44px;
+  }
+
+  h1,
+  .cover h1 {
+    font-size: 31px;
+  }
+
+  .cover {
+    align-self: start;
+    padding: 52px 0 0;
+  }
+
+  .kind {
+    margin-bottom: 4px;
+    font-size: 16px;
+  }
+
+  .gist {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  .go {
+    margin-top: 13px;
+  }
+
+  .terms {
+    margin-top: 7px;
+    font-size: 14px;
+    line-height: 1.28;
+  }
+
+  #small {
+    margin-top: 9px;
+    font-size: 17px;
+  }
+
+  .you {
+    margin-bottom: 8px;
+  }
+
+  .acts {
+    margin-top: 12px;
+    gap: 2px 16px;
+  }
+
+  .main {
+    min-height: 48px;
+    padding-inline: 20px;
+    font-size: 21px;
+  }
+
+  .notes {
+    padding: 4px 0 6px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .under {
+    top: calc(100% + 7px / var(--s));
+    max-width: calc(min(400px, 45vw) / var(--s));
+  }
+
+  .stage:not([data-shot="open"]) .under,
+  [data-scene="cover"] .under {
+    max-width: calc(190px / var(--s));
+    font-size: calc(15px / var(--s));
+    line-height: 1.2;
+  }
+
+  /* His phone runs on below, so whose it is stands above. */
+  .stage[data-shot="steal"] .under {
+    font-size: calc(14px / var(--s));
+    line-height: 1.14;
+  }
+
+  .tight .payer .under {
+    top: auto;
+    bottom: calc(100% + 7px / var(--s));
+  }
+
+  .is-lit .under {
+    color: var(--ink);
+  }
+
+  .is-lit .payer .under {
+    opacity: 0;
+  }
+
+  .is-lit :is(.you, .notes, #sound) {
+    color: var(--c2);
+  }
+
+  /* What they are called says enough here. */
+  .choice {
+    min-height: 44px;
+    margin-bottom: 3px;
+    padding: 0 6px 0 14px;
+  }
+
+  .choice b {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .choice small {
+    display: none;
+  }
+
+  .choice canvas {
+    width: 46px;
+    height: 46px;
+    margin-bottom: -2px;
+  }
+
+  .quiet {
+    font-size: 16px;
+  }
+
+  .tight .try {
+    width: calc(100% - 14px / var(--s));
+    font-size: calc(17.5px / var(--s));
+  }
+
+  :is([data-scene="pair"], [data-scene="fool"], [data-scene="invite"]) main {
+    grid-template-rows: 54px auto auto auto minmax(auto, 1fr);
+  }
+
+  /* Both buttons in one row, or the line below would leave the window. */
+  [data-scene="invite"] .acts {
+    column-gap: 12px;
+  }
+
+  [data-scene="pair"] .you {
+    display: none;
+  }
+
+  [data-scene="pair"] h1 {
+    margin-right: 0;
+    font-size: 28px;
+  }
+
+  [data-scene="pair"] #small {
+    margin: 5px -20px 0 0;
+    max-width: none;
+    font-size: 14px;
+  }
+
+  [data-scene="pair"] .acts {
+    margin-top: 5px;
+    gap: 0 16px;
+  }
+
+  [data-scene="pair"] .acts:has(.quiet > small) {
+    margin-bottom: 10px;
+  }
+
+  [data-scene="pair"] .quiet {
+    min-height: 41px;
+  }
+
+  .acts:has(.quiet > small)::after {
+    margin-bottom: 0;
+  }
+
+  .quiet > small {
+    top: calc(50% + 12px);
+    font-size: 14px;
+    line-height: 16px;
+  }
+
+  /* Under the two pictures comes the one row in which they differ. */
+  .stage:has(.pair:not([hidden])) {
+    place-items: start center;
+    padding-top: 16px;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  .pair :is(thead, tbody, tfoot, tr) {
+    display: contents;
+  }
+
+  .pair :is(td, th) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pair thead > tr > * {
+    order: -2;
+    flex-direction: column;
+  }
+
+  .stamp > * {
+    order: -1;
+  }
+
+  .pair canvas {
+    width: 116px;
+    margin-bottom: 11px;
+    border-radius: 16px;
+    outline-width: 5px;
+  }
+
+  .pair thead th {
+    padding-bottom: 6px;
+  }
+
+  /* As on an upright phone: where the letters run wider, the longest name takes a second line. */
+  .pair thead span {
+    margin-inline: -14px;
+    white-space: normal;
+  }
+
+  .pair tbody :is(td, th) {
+    padding-block: 2px;
+  }
+
+  .stamp td {
+    font-size: 24px;
+  }
+
+  [data-scene="fool"] #big {
+    font-size: min(25px, 2.95vw);
+    line-height: 1.1;
+  }
+
+  [data-scene="fool"] #small {
+    max-width: none;
+    margin-top: 4px;
+    font-size: 16px;
+  }
+
+  .fool {
+    gap: 6px;
+    margin-top: 7px;
+  }
+
+  .slip h2 {
+    font-size: 15px;
+    line-height: 19px;
+  }
+
+  .slip {
+    row-gap: 2px;
+  }
+
+  .slip code {
+    font-size: 13px;
+    line-height: 17px;
+  }
+
+  /* It takes some of the address's width, so its place is there from the start. */
+  #fresh {
+    transition: opacity 0.35s;
+  }
+
+  #fresh[hidden] {
+    display: block !important;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  [data-scene="fool"] .acts {
+    min-height: 48px;
+    margin-top: 7px;
+    gap: 0 min(14px, 1.3vw); /* the three buttons in one row */
+  }
+
+  [data-scene="fool"] .main {
+    padding-inline: min(12px, 1.2vw);
+    font-size: min(22px, 2.5vw);
+  }
+
+  [data-scene="fool"] .quiet {
+    font-size: min(16px, 1.85vw);
+  }
+
+  .top {
+    padding: 8px 26px;
+  }
+
+  .page {
+    padding: 0 26px 24px;
+  }
+
+  .top h2 {
+    font-size: 32px;
+    line-height: 44px;
+  }
+
+  .page section p {
+    padding: 8px 0;
+    font-size: 16px;
+  }
+
+  #how {
+    max-height: calc(100svh - 20px);
+  }
+}
+
+/* The smallest phones on their side: both columns of the comparison have to fit, and the two buttons of the cover. */
+@media (max-height: 520px) and (min-aspect-ratio: 11/10) and (min-width: 621px) and (max-width: 760px) {
+  .go {
+    gap: 12px;
+  }
+
+  .go .main {
+    padding-inline: 12px;
+    font-size: 18px;
+  }
+
+  .go .quiet {
+    font-size: 15px;
+  }
+
+  .pair {
+    font-size: 15px;
+  }
+
+  .pair :is(td, th) {
+    padding-inline: 5px !important;
+  }
+
+  .pair :is(tbody th, a) {
+    font-size: 14px;
+  }
+
+  .pair canvas {
+    width: 104px;
+  }
+
+  .stamp td {
+    font-size: 22px;
+  }
+
+  .choice b {
+    font-size: 20px;
+  }
+
+  .tight .try {
+    font-size: calc(15.5px / var(--s));
+  }
+
+  .tight .payer .under {
+    max-width: 270px; /* two lines, not under the edge of her phone */
+  }
+}
+
+/* With the browser's bars above and below there is less height still: the cover moves closer together. */
+@media (max-height: 365px) and (min-aspect-ratio: 11/10) and (min-width: 621px) {
+  .cover {
+    padding-top: 46px;
+  }
+
+  .gist {
+    margin-top: 5px;
+  }
+
+  .go {
+    margin-top: 9px;
+  }
+
+  .terms {
+    margin-top: 5px;
+  }
+}

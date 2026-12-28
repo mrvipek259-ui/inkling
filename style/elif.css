@@ -1,0 +1,191 @@
+/* Elif's money app on a phone of its own. Here no phone is drawn: the whole screen is the app. */
+
+[data-page="elif"] {
+  background: #2b2531;
+}
+
+[data-page="elif"] body {
+  background: linear-gradient(#2b2531, #1d1821);
+}
+
+[data-page="elif"] body > :not(.own, noscript),
+.own {
+  display: none;
+}
+
+[data-page="elif"] .own {
+  display: grid;
+}
+
+.own {
+  --side: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+  grid-template: auto auto minmax(0, 1fr) auto auto auto / minmax(0, 1fr);
+  width: min(100%, 560px);
+  height: max(100svh, 500px);
+  margin: auto;
+  padding: max(12px, env(safe-area-inset-top)) var(--side) max(12px, env(safe-area-inset-bottom));
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: clamp(12px, 7svh - 32px, 36px);
+  font-size: 15px;
+  color: var(--faint);
+}
+
+.bar b {
+  font: 700 21px/1.3 var(--display);
+  font-stretch: condensed;
+  color: var(--c2);
+}
+
+/* As tall as its longest words, so that the drawing never moves. */
+.told {
+  min-height: calc(8px + max(var(--lead) * var(--told) + 48px, 2 * var(--lead) * var(--told) + 24px));
+  --told: clamp(26px, 7.5vw, 42px);
+}
+
+.told h1 {
+  font-size: var(--told);
+}
+
+.told p {
+  margin-top: 8px;
+  font-size: 17px;
+  line-height: 24px;
+  color: var(--soft);
+  text-wrap: balance;
+}
+
+.room {
+  display: grid;
+  place-items: center;
+  margin: 14px 0;
+  container-type: size;
+}
+
+.own .tile {
+  width: min(100cqw, 100cqh);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+  background: #a59887;
+}
+
+.bill {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.bill > b {
+  font: 800 58px/1 var(--display);
+  font-stretch: condensed;
+  letter-spacing: -0.02em;
+}
+
+.bill .to {
+  font-size: 19px;
+}
+
+.ways {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 66px;
+  padding: 6px 0 8px;
+  font-size: 17px;
+  color: var(--soft);
+}
+
+/* They come with the words above, when what stood here is gone. */
+.ways > * {
+  animation: show 0.35s 0.17s backwards;
+}
+
+.ways .main {
+  min-height: 52px;
+}
+
+.truth {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--faint);
+}
+
+#out {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent var(--sky, 0px), #000 calc(var(--sky, 0px) + 44px), #000 calc(var(--ground, 100vh) - 30px), transparent var(--ground, 100vh));
+}
+
+.broken > :not(.bar, .told) {
+  display: none;
+}
+
+/* A phone on its side, or a computer: the words on the left, the drawing as tall as the window allows on the right. */
+@media (min-aspect-ratio: 11/10) {
+  .own {
+    grid-template: auto auto auto minmax(0, 1fr) auto / minmax(0, 1fr) min(46vw, 100svh - 84px, 560px);
+    column-gap: clamp(30px, 6vw, 88px);
+    width: min(100%, 1120px);
+    height: max(100svh, 310px);
+    padding-block: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-bottom));
+  }
+
+  .own .bar {
+    grid-column: 1 / 3;
+    padding-bottom: 12px;
+  }
+
+  .told {
+    --told: clamp(27px, 3.9vw, 52px);
+    min-height: calc(2 * var(--lead) * var(--told) + 8px + 48px);
+  }
+
+  .room {
+    grid-area: 2 / 2 / 6 / 3;
+    margin: 0;
+  }
+
+  .ways {
+    align-self: start;
+    justify-content: start;
+    column-gap: 26px;
+  }
+
+  .bill {
+    justify-content: start;
+    column-gap: 22px;
+  }
+}
+
+/* With height to spare, the words come down to the middle of the drawing. */
+@media (min-aspect-ratio: 11/10) and (min-height: 560px) {
+  .own {
+    grid-template-rows: auto minmax(0, 1fr) auto minmax(66px, 1fr) auto;
+  }
+
+  .own .bar {
+    font-size: 17px;
+  }
+
+  .told {
+    align-self: end;
+  }
+
+  .told p {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .bill {
+    margin-top: 26px;
+  }
+}

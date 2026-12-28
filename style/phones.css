@@ -1,0 +1,543 @@
+/* Phones. Sizes inside are for a 300 × 612 phone; the stage scales the whole thing. */
+
+.phone {
+  --x: 0px;
+  --y: 0px;
+  --s: 1;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300px;
+  height: var(--tall, 612px);
+  margin: calc(var(--tall, 612px) / -2) 0 0 -150px;
+  transform: translate3d(var(--x), var(--y), 0) scale(var(--s));
+  transition: transform 1s var(--glide), opacity 0.7s;
+  border-radius: 48px;
+  background: linear-gradient(155deg, #2a2329, #120d13 42%, #1b151b);
+  box-shadow: inset 0 0 0 1px rgb(255 240 220 / 0.2), inset 0 0 0 3px rgb(0 0 0 / 0.55), 0 2px 3px rgb(0 0 0 / 0.5);
+}
+
+/* The phone's shadow on the wall. A phone that shines has none. */
+.phone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 26px 44px -8px rgb(8 4 12 / 0.5), 0 70px 120px -20px rgb(8 4 12 / 0.55);
+  opacity: calc(1 - var(--lamp, 0));
+}
+
+.still .phone {
+  transition: none !important; /* at once, whatever glides in that layout */
+}
+
+.glass {
+  position: absolute;
+  inset: 9px;
+  border-radius: 39px;
+  overflow: hidden;
+  background: #17121a;
+  isolation: isolate;
+}
+
+.glass > canvas,
+.paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 594px; /* also on the cover, where a phone can be shorter */
+}
+
+.paper {
+  object-fit: cover;
+}
+
+#day {
+  opacity: 0;
+  transition: opacity 2.4s ease;
+}
+
+[data-scene="open"] #day { opacity: 0.5; }
+[data-scene="draw"] #day { opacity: 1; transition-duration: 0.9s; }
+[data-scene="hand"] #day { opacity: 0.62; }
+
+#halo {
+  filter: blur(6px);
+}
+
+#ink,
+[data-scene="draw"] #mother {
+  touch-action: none; /* a line can begin on the frame */
+}
+
+[data-scene="draw"] #ink {
+  cursor: crosshair;
+}
+
+/* Everywhere else there is nothing on her phone to press. */
+body:not([data-scene="open"], [data-scene="draw"]) #mother {
+  pointer-events: none;
+}
+
+#halo,
+#fuse,
+#tray {
+  pointer-events: none;
+}
+
+.under {
+  position: absolute;
+  top: calc(100% + 16px / var(--s));
+  left: 50%;
+  width: max-content;
+  max-width: calc(min(580px, 100vw - 2 * var(--margin)) / var(--s));
+  translate: -50% 0;
+  --from: -50% 8px;
+  font-size: calc(17px / var(--s));
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--soft);
+  transition: opacity 0.3s, color 0.3s;
+  pointer-events: none;
+}
+
+.under.heard {
+  color: var(--c2);
+  font-weight: 600;
+}
+
+/* Under two phones side by side stand two lines, and at least 12 pixels stay free between them, however narrow the window.
+   --far is how far a phone stands from the middle. The line of whoever pays is short, so only hers may have to break; the
+   two about the stolen phone share the way from one to the other by their length, and so they break at the same time.
+   Where the camera follows the money there is only one phone to see. */
+.under {
+  --far: max(var(--x), -1 * var(--x));
+}
+
+:where([data-shot="pay"]:not(.follow) .payer ~ :not(.payer)) .under { max-width: calc((4 * var(--far) - 184px) / var(--s)); }
+:where([data-shot="watch"]:not(.follow) .payer ~ :not(.payer)) .under { max-width: calc((4.3 * var(--far) - 184px) / var(--s)); }
+:where([data-shot="steal"]:not(.follow) .payer) .under { max-width: calc((1.78 * var(--far) - 12px) / var(--s)); }
+:where([data-shot="steal"]:not(.follow) .payer ~ :not(.payer)) .under { max-width: calc((2.22 * var(--far) - 12px) / var(--s)); }
+
+/* Next to the lamp the wall is bright, so what stands there turns to ink. */
+.is-lit #caption,
+.is-lit #sound {
+  color: var(--ink);
+}
+
+.under.heard::before {
+  content: "";
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.4em;
+  vertical-align: -0.2em;
+  background: currentColor;
+  mask: var(--speaker) 0 0 / 100% 100%;
+}
+
+/* When the lamp is on, its light catches the edge of her phone and the near side of the other one. */
+.rim,
+.edge {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.rim {
+  box-shadow:
+    inset 0 0 0 1.5px rgb(255 214 150 / 0.95),
+    inset 0 0 12px 3px rgb(255 160 70 / 0.6),
+    0 0 26px 2px rgb(255 176 88 / 0.55),
+    0 0 90px 14px rgb(255 156 66 / 0.42);
+}
+
+.edge {
+  box-shadow: inset -2px 0 1px -0.5px rgb(255 214 150 / 0.95), inset -9px 0 12px -7px rgb(255 160 70 / 0.8);
+}
+
+/* The bank's message and hers */
+
+.thread {
+  position: absolute;
+  inset: 0;
+  padding: 66px 15px 0;
+  transition: transform 0.7s var(--glide), opacity 0.5s;
+}
+
+.thread.gone {
+  transform: translateY(-60px);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.7s cubic-bezier(0.6, 0, 0.9, 0.4), opacity 0.5s 0.15s, visibility 0s 0.7s;
+  pointer-events: none; /* the paper under it listens at once */
+}
+
+.bank {
+  padding: 20px 18px 24px;
+  color: #2a2230;
+  background: #d5d0d3;
+  border-radius: 5px 20px 20px 20px;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.3);
+}
+
+.bank svg {
+  display: block;
+}
+
+.bank svg + svg {
+  margin-top: 11px;
+}
+
+/* A stranger's message, on the edge of her screen. Her drawing and the place where money falls stay free. */
+.note {
+  position: absolute;
+  inset: 12px 12px auto;
+  padding: 14px 16px 16px;
+  border-radius: 27px 27px 27px 9px;
+}
+
+.note.gone {
+  transform: translateY(-90px);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.45s cubic-bezier(0.6, 0, 0.9, 0.4), opacity 0.35s 0.1s, visibility 0s 0.45s;
+}
+
+.note svg + svg {
+  margin-top: 7px;
+}
+
+.voice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 218px;
+  height: 84px;
+  margin: 26px 0 0;
+  padding: 0 20px 0 11px;
+  border-radius: 8px 42px 42px 42px;
+  background: #3b2a26;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.3);
+}
+
+.round {
+  position: relative;
+  flex: none;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: var(--c3) url("../art/paper-lit.webp") 50% 40% / 210% auto;
+  box-shadow: 0 0 30px rgb(255 165 75 / 0.5);
+}
+
+.round::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  clip-path: polygon(39% 29%, 39% 71%, 73% 50%);
+}
+
+/* It speaks now, and there is nothing to press. */
+.voice.playing .round::before {
+  inset: 25%;
+  clip-path: none;
+  mask: var(--speaker) 0 0 / 100% 100%;
+}
+
+.voice.nudged {
+  animation: nudge 0.5s;
+}
+
+@keyframes nudge {
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+
+.round::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 3px solid var(--c3);
+  animation: here 1.7s ease-out 0.8s 3 both;
+}
+
+.wave {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+}
+
+.wave i {
+  width: 3.5px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--c3) 46%, #3b2a26);
+}
+
+.wave i.past {
+  background: var(--c3);
+}
+
+@keyframes here {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(1.55); opacity: 0; }
+}
+
+/* The shared money app, the same for everyone who holds it. --k is how small the phone stands: words and buttons on it don't shrink past reading and pressing. */
+
+.payer {
+  --word: calc(12.4px / var(--k));
+  --press: calc(45px / var(--k));
+}
+
+.payer .glass,
+.pane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.payer .glass {
+  padding-top: 48px;
+  background: linear-gradient(#2b2531, #1d1821);
+  color: var(--c2);
+}
+
+/* A stranger's phone shows one thing at a time: the lie, the copy, or the key he stole. */
+.pane {
+  position: absolute;
+  inset: 0;
+  padding-top: 48px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0s 0.25s;
+}
+
+[data-pane="lie"] [data-is="lie"],
+[data-pane="copy"] [data-is="copy"],
+[data-pane="key"] [data-is="key"] {
+  opacity: 1;
+  visibility: inherit;
+  transition: opacity 0.4s 0.15s;
+}
+
+/* Out of sight it changes at once. */
+.payer:not(.here) .pane {
+  transition: none;
+}
+
+#stranger .glass {
+  background: linear-gradient(#262733, #191a23);
+}
+
+.app {
+  font-size: max(20px, var(--word));
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.tile {
+  position: relative;
+  width: 232px;
+  height: 232px;
+  margin: 18px 0 14px;
+  border-radius: 16px;
+  background: rgb(0 0 0 / 0.22);
+}
+
+button.tile::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 21px;
+  border: 3px solid var(--c3);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+/* It comes to light with the words that ask for a tap. */
+button.tile.ready::after {
+  opacity: 1;
+  animation: show 0.35s 0.17s backwards, ring 1.5s ease-in-out 0.52s 3;
+}
+
+button.tile canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #a59887; /* paper, also before its picture is there */
+}
+
+button.tile:active {
+  transform: scale(0.975);
+}
+
+@keyframes ring {
+  50% { transform: scale(1.035); opacity: 0.35; }
+}
+
+/* A stranger has no drawing, only what the ledger shows. */
+.code {
+  display: flex;
+  flex: none; /* it never closes up over its last line */
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  height: auto;
+  min-height: 232px;
+  padding: 17px 0 13px;
+  background: rgb(0 0 0 / 0.3);
+}
+
+.code p {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 4), auto);
+  gap: 7px 11px;
+  font: 600 max(17px, var(--word)) / 1.4 var(--display);
+  font-stretch: condensed;
+  letter-spacing: 0.04em;
+  color: #b9bbcb;
+}
+
+/* The last group has a letter more than the others, and may lean out of its column. */
+.code p > :last-child {
+  grid-column: span 2;
+}
+
+.code small {
+  max-width: calc(100% - 24px / var(--s));
+  font-size: max(16px, var(--word));
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  color: #9ea0b2;
+}
+
+.small .code p {
+  gap: 4px 9px;
+  line-height: 1.28;
+}
+
+.small .code small {
+  max-width: none;
+  font-size: min(var(--word), 26px); /* one line, across the whole box if it has to be */
+  white-space: nowrap;
+  font-family: var(--display);
+  font-stretch: condensed;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* A phone that is full: less air around everything, and what is left of it in equal parts between the pieces. */
+.full {
+  gap: 4px;
+  padding: 24px 0 16px;
+}
+
+.full .app {
+  font-size: min(var(--word), 27px);
+  white-space: nowrap;
+}
+
+.full .code {
+  min-height: 0;
+  margin: auto 0;
+  padding: 10px 0 8px;
+  gap: 5px;
+}
+
+.full .code p {
+  row-gap: 2px;
+  font-size: min(var(--word), 27px);
+  line-height: 1.2;
+}
+
+.full .sum {
+  font-size: 66px;
+}
+
+.full .send {
+  margin-top: auto;
+}
+
+/* The stamp has the lamp's colour wherever an address is written. */
+.stamped,
+.to .stamped {
+  font-weight: 700;
+  color: var(--c3);
+}
+
+/* Before a new one lands the last one goes. */
+.stamped.used {
+  opacity: 0;
+  transition: opacity 0.17s;
+}
+
+.lands {
+  display: inline-block;
+  animation: seal 0.42s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+@keyframes seal {
+  from { transform: scale(2.6) rotate(-9deg); opacity: 0; }
+  55% { transform: scale(0.9); opacity: 1; }
+  to { transform: none; }
+}
+
+.sum {
+  font: 800 86px/1 var(--display);
+  font-stretch: condensed;
+  letter-spacing: -0.02em;
+  padding-bottom: max(0px, 1ch - 0.6em); /* where the system only has a wide font, its dollar sign hangs lower */
+  transition: opacity 0.25s;
+}
+
+.sent .sum {
+  opacity: 0.4;
+}
+
+.to {
+  font-size: max(18px, var(--word));
+  line-height: 1.3;
+  text-align: center;
+  color: var(--soft);
+}
+
+.to span {
+  font-weight: 600;
+  color: var(--c2);
+  letter-spacing: 0.02em;
+}
+
+/* A stranger's button is paper too, only no lamp behind it. */
+.send {
+  width: 232px;
+  min-height: max(56px, var(--press));
+  margin-top: 16px;
+  font: 700 max(23px, calc(15px / var(--k))) / 1 var(--display);
+  font-stretch: condensed;
+  color: #16161f;
+  background: var(--cold);
+  border-radius: 14px;
+}
+
+.send:hover {
+  background: #dcdde6;
+}
+
+.send:disabled {
+  color: #8d8f9d;
+  background: #30313d;
+  cursor: default;
+}

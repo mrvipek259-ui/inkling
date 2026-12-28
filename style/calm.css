@@ -1,0 +1,21 @@
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+  }
+
+  .phone,
+  .follow .phone,
+  .thread,
+  .note.gone,
+  .invite,
+  :is(#say, #told) > * {
+    transition: opacity 0.4s;
+  }
+
+  .round::after {
+    opacity: 1;
+    inset: -7px;
+  }
+}

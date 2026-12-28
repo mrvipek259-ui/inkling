@@ -1,0 +1,911 @@
+/* Phones held upright, and narrow windows: the words on top, the stage below. The rows keep
+   their height whatever is written, so the phones never jump; a longer sentence runs on into
+   the space the coins fly through later. */
+
+@media (max-width: 620px), (max-width: 860px) and (max-aspect-ratio: 11/10) {
+  :root {
+    --big: clamp(26px, 8.2vw, 46px);
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: calc(83px + var(--big) * var(--lead)) minmax(0, 1fr) 62px auto;
+    height: 100svh;
+    padding: 76px var(--margin) 0;
+  }
+
+  header {
+    padding-top: 12px;
+  }
+
+  .words { grid-area: 1 / 1; }
+  .stage { grid-area: 2 / 1; }
+  .acts { grid-area: 3 / 1; }
+  .notes { grid-area: 4 / 1; }
+
+  /* The cover: all its words on top, both phones side by side in what is left, against a dark wall. */
+  [data-scene="cover"] main {
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  [data-scene="cover"] #night {
+    opacity: 1;
+  }
+
+  .cover {
+    grid-area: 1 / 1;
+    align-self: start;
+    padding: 0;
+  }
+
+  .cover h1 {
+    font-size: clamp(30px, 10.3vw, 64px);
+  }
+
+  .shines #paid .under {
+    color: var(--soft);
+  }
+
+  .kind {
+    margin-bottom: 5px;
+    font-size: 17px;
+  }
+
+  .gist {
+    margin-top: 9px;
+    max-width: 34em;
+    font-size: 17px;
+    line-height: 1.38;
+  }
+
+  .go {
+    gap: 18px;
+    margin-top: 15px;
+  }
+
+  .go .main {
+    flex: none;
+    padding-inline: 20px;
+  }
+
+  .terms {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  [data-scene="cover"] .under {
+    font-size: calc(15px / var(--s));
+  }
+
+  .steps {
+    --wide: 150px;
+  }
+
+  .else {
+    margin: 10px 0 4px;
+    padding-bottom: 14px;
+    font-size: 17px;
+  }
+
+  .you {
+    margin-bottom: 7px;
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: var(--big);
+  }
+
+  h1 span {
+    display: inline;
+  }
+
+  #small {
+    margin-top: 7px;
+    max-width: 44ch;
+    font-size: 17px;
+    line-height: 1.34;
+  }
+
+  .aside {
+    margin-top: 5px;
+    max-width: none;
+    font-size: 15px;
+    line-height: 19px;
+  }
+
+  .stage {
+    height: auto;
+    margin: 0 calc(-1 * var(--margin));
+    align-self: stretch;
+  }
+
+  /* Up close the phone runs on below, into the dark. */
+  .stage[data-shot="draw"] {
+    mask-image: linear-gradient(#000 calc(100% - 64px), transparent);
+  }
+
+  .follow[data-shot="steal"] {
+    mask-image: linear-gradient(#000 calc(100% - 26px), transparent);
+  }
+
+  /* While the drawing goes to Elif it comes up out of there. What stands or falls below the stage comes after that. */
+  [data-scene="hand"] .stage {
+    animation: rise 1s ease-in-out;
+  }
+
+  [data-scene="hand"] .phone::before {
+    animation: shade 1.6s;
+  }
+
+  @keyframes rise {
+    from, to { mask: linear-gradient(#000 calc(100% - 64px), transparent) no-repeat; }
+    from { mask-size: 100% 100%; }
+    to { mask-size: 100% calc(100% + 64px); }
+  }
+
+  @keyframes shade {
+    40%, 63% { opacity: 0; }
+  }
+
+  @media (min-height: 758px) {
+    [data-scene="steal"] main {
+      grid-template-rows: calc(95px + var(--big) * var(--lead)) minmax(0, 1fr) 62px auto;
+    }
+  }
+
+  /* His phone is the nearer one, whatever flies stays above both. */
+  .follow[data-shot="steal"] .payer { z-index: 1; }
+  .follow[data-shot="steal"] :is(#air, .flying) { z-index: 2; }
+
+  .under {
+    top: calc(100% + 13px / var(--s));
+    transition: opacity 0.5s, color 0.3s;
+    animation: show 0.25s;
+  }
+
+  [data-scene="cover"] .under {
+    animation: none;
+  }
+
+  [data-scene="hand"] .under {
+    animation: show 0.5s, arrive 0.6s 1s var(--glide) backwards;
+  }
+
+  /* Where a button takes the place below a phone, its label stands above, where the coins came through. */
+  :is([data-scene="pay"], [data-scene="stranger"]) main:has(.acts > *) .under,
+  [data-scene="steal"] .under,
+  .follow[data-shot="steal"] #caption {
+    top: auto;
+    bottom: calc(100% + var(--rise, 10px) / var(--s));
+    animation: arrive 0.6s var(--glide);
+  }
+
+  .follow[data-shot="steal"] #caption {
+    --rise: 4px;
+  }
+
+  /* So close under the words this line would be read as one more of theirs. It belongs to her phone. */
+  .follow:not(.low)[data-shot="steal"] #caption {
+    font-size: calc(15px / var(--s));
+    color: var(--faint);
+  }
+
+  .follow:not(.low)[data-shot="steal"] #caption span:first-child {
+    font-weight: 600;
+    color: var(--c2);
+  }
+
+  /* While the coins are still in the air, the labels stand above them. */
+  body.waiting .under {
+    --rise: 62px;
+  }
+
+  /* Phones come in from beyond the edge here, so they don't fade in. What still shows of one that leaves fades. */
+  .follow .phone {
+    transition: transform 1s var(--glide);
+  }
+
+  .follow .payer:not(.here) {
+    transition: transform 1s var(--glide), opacity 0.25s;
+  }
+
+  .clearing .follow .phone {
+    transition: opacity 0.2s;
+  }
+
+  /* A label that the edge of the screen would cut is left out. */
+  .follow[data-shot="pay"] #caption,
+  .follow[data-shot="steal"]:not(.whose) #holder {
+    opacity: 0;
+  }
+
+  .follow[data-shot="watch"] .payer .under {
+    opacity: 0;
+    transition: opacity 0.2s;
+    animation: none; /* it may still be coming in */
+  }
+
+  /* Her phone takes the place above his, so whose his is stands inside, over the buttons. */
+  .whose #holder {
+    top: calc(9px + 9px / var(--s));
+    bottom: auto;
+  }
+
+  .whose [data-is="key"] {
+    padding-top: calc(34px / var(--s));
+  }
+
+  /* Here the words, the buttons and the line below take what they need, and her phone stands in what is left. */
+  [data-scene="invite"] main {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+  }
+
+  [data-scene="invite"] #caption {
+    display: none;
+  }
+
+  /* Other buttons, or none for a moment: her phone stays where it is. */
+  [data-scene="invite"] .acts {
+    min-height: 54px;
+  }
+
+  /* No height for a line above her phone: it stands beside it, in all the width there is up to the margin. */
+  .follow.low[data-shot="steal"] #caption {
+    top: calc(44px / var(--s));
+    bottom: auto;
+    left: calc(100% + 16px / var(--s));
+    max-width: calc((100vw - 56px) / var(--s) - 300px);
+    translate: none;
+    --from: 0 8px;
+    text-align: left;
+  }
+
+  /* Here the lamp reaches everything. */
+  .is-lit :is(.mark, .you, .you b, h1, #small, .notes, .under, .quiet, .slip h2, .slip code, .slip .stamped, .slip button) {
+    color: var(--ink);
+  }
+
+  .is-lit .slip button {
+    box-shadow: inset 0 0 0 1.5px rgb(29 18 13 / 0.6);
+  }
+
+  .stage:is([data-shot="pay"], [data-shot="watch"], [data-shot="steal"]):not(.follow) .under {
+    max-width: calc(270px / var(--s));
+  }
+
+  .acts {
+    place-content: end center;
+    align-self: stretch;
+    gap: 2px 16px;
+    margin: 0;
+    min-height: 0;
+    z-index: 2;
+  }
+
+  .quiet,
+  .proof {
+    font-size: 16px;
+  }
+
+  .main {
+    flex: 1 1 auto;
+    white-space: nowrap;
+    min-height: 54px;
+    padding: 0 12px 1px;
+    font-size: 23px;
+    box-shadow: inset 0 0 0 1px rgb(255 236 196 / 0.55), 0 0 22px rgb(255 160 70 / 0.2);
+  }
+
+  .notes {
+    padding: 7px 0 var(--low);
+    text-align: center;
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  /* The way out stays where it is while the ledger's answer comes in beside it. */
+  [data-scene="steal"] .acts {
+    flex-wrap: nowrap;
+    align-content: normal;
+    align-items: end;
+    justify-content: space-between;
+    column-gap: 12px;
+  }
+
+  [data-scene="steal"] .acts > :is(.quiet, .proof) {
+    display: flex;
+    flex: none;
+    min-height: 54px;
+    align-items: center;
+  }
+
+  /* Whatever comes in beside it, it stays as wide as it is. */
+  [data-scene="steal"] .acts > .main {
+    flex: none;
+  }
+
+  [data-scene="steal"] .acts > .proof:empty {
+    display: none; /* or its gap would keep the button from the margin */
+  }
+
+  [data-scene="steal"] .acts > .proof {
+    flex: 0 1 auto;
+    line-height: 1.25;
+    text-align: right;
+    text-wrap: balance;
+  }
+
+  /* The last scene: everything on one screen, and the two pictures take what height is left. */
+  [data-scene="pair"] main {
+    --shot: min(clamp(84px, 100svh - var(--rest), 230px), (50vw - var(--margin) - 45px) * 1.418);
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100svh;
+    padding-top: clamp(60px, 7.7svh, 72px);
+  }
+
+  [data-scene="pair"] .you {
+    display: none;
+  }
+
+  [data-scene="pair"] h1 {
+    margin-right: 0;
+  }
+
+  [data-scene="pair"] .stage {
+    position: relative;
+    margin: 16px 0 0;
+  }
+
+  [data-scene="pair"] .acts {
+    margin-top: 10px;
+    gap: 0 clamp(12px, 5vw, 24px);
+  }
+
+  /* Without links to the ledger the table ends in its large words. */
+  main:has(#links[hidden]) .acts {
+    margin-top: 26px;
+  }
+
+  .acts:has(.quiet > small)::after {
+    margin-bottom: 0;
+  }
+
+  .quiet > small {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  [data-scene="pair"] .notes {
+    align-self: stretch;
+    margin: auto 0 0;
+  }
+
+  .choice {
+    min-height: 72px;
+    margin: 0 0 6px;
+    padding: 0 8px 0 18px;
+  }
+
+  .choice b {
+    margin-bottom: 3px;
+    font-size: 27px;
+  }
+
+  .choice > span {
+    padding: 5px 0;
+  }
+
+  .choice small {
+    font-size: 16px;
+  }
+
+  .choice canvas {
+    width: 74px;
+    height: 74px;
+    margin-bottom: -4px;
+  }
+
+  .pair {
+    width: 100%;
+    table-layout: fixed;
+    font-size: 16px;
+    line-height: 1.28;
+    white-space: nowrap;
+  }
+
+  /* As easy to hit as ever, only its air lies over the lines above and below. */
+  .pair a {
+    margin-block: -7px;
+  }
+
+  .pair tr > :nth-child(2) {
+    width: 62px;
+  }
+
+  .pair :is(thead th, a) {
+    font-size: min(16px, 4vw);
+  }
+
+  .pair tbody th {
+    font-size: 15px;
+  }
+
+  .pair canvas {
+    width: auto;
+    height: var(--shot);
+    margin-bottom: 13px;
+    border-radius: 18px;
+    outline-width: 5px;
+  }
+
+  #shot-lit { box-shadow: 0 0 0 6.5px rgb(255 205 140 / 0.65), 0 0 80px 22px rgb(255 156 66 / 0.34); }
+  #shot-dark { box-shadow: 0 0 0 6.5px rgb(255 240 220 / 0.14), 0 20px 40px rgb(8 4 12 / 0.5); }
+
+  .pair :is(td, th) {
+    padding-inline: 0 !important;
+  }
+
+  .pair thead th {
+    padding-bottom: 9px;
+    line-height: 20px;
+  }
+
+  /* The longest name may lean into the gap and the page's edge; where the letters run wider still, it takes a second line. */
+  .pair thead span {
+    display: inline-block;
+    margin-inline: -14px;
+    white-space: normal;
+  }
+
+  .pair tbody :is(td, th) {
+    padding-block: 3px;
+  }
+
+  .stamp td {
+    font-size: min(22px, 5.9vw);
+    white-space: normal;
+  }
+
+  /* Her phone and the two addresses side by side, the buttons right under them */
+  [data-scene="fool"] main {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto minmax(0, auto) auto minmax(0, 1fr);
+    height: auto;
+    min-height: 100svh;
+  }
+
+  [data-scene="fool"] :is(.words, .acts, .notes) {
+    grid-column: 1 / 3;
+    margin-right: 0;
+  }
+
+  [data-scene="fool"] #say {
+    margin-right: 0;
+  }
+
+  [data-scene="fool"] .stage {
+    position: relative;
+    height: auto;
+    min-height: min(42svh, 330px);
+    margin: 12px 0 0;
+  }
+
+  [data-scene="fool"] #caption {
+    max-width: calc(130px / var(--s));
+    font-size: calc(15px / var(--s));
+  }
+
+  /* It leaves with the addresses. In the next scene it isn't that small, nor in two lines. */
+  .hushing[data-scene="fool"] #caption {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .fool {
+    grid-area: 2 / 2;
+    align-content: center;
+    gap: 14px;
+  }
+
+  [data-scene="fool"] .fool {
+    margin: 12px 0 0;
+  }
+
+  .slip {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 5px;
+  }
+
+  .slip code {
+    grid-column: 1 / -1;
+    margin-right: 0;
+  }
+
+  .slip h2 {
+    font-size: 16px;
+  }
+
+  .slip button {
+    min-width: 64px;
+    padding: 0 10px;
+  }
+
+  #fresh {
+    justify-self: start;
+  }
+
+  .slip code {
+    font-size: 14.5px;
+    letter-spacing: 0.02em;
+  }
+
+  [data-scene="fool"] .acts {
+    margin: 16px 0 0;
+    column-gap: 22px;
+  }
+
+  [data-scene="fool"] .main {
+    flex: 1 0 100%;
+  }
+
+  /* The sheet about how it works takes the whole width and its two parts follow each other. */
+  #how {
+    width: calc(100vw - 20px);
+    max-height: calc(100svh - 20px);
+  }
+
+  .top {
+    padding: 12px 20px 8px;
+  }
+
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 0 20px 24px;
+  }
+
+  .top h2 {
+    font-size: 32px;
+    line-height: 44px;
+  }
+
+  .page section {
+    margin-top: 8px;
+  }
+
+  .page h3 {
+    font-size: 22px;
+  }
+
+  .page section p {
+    padding: 8px 0;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 620px) {
+  /* The three pictures stand under each other, each beside its sentence. */
+  .steps {
+    --wide: clamp(96px, 29vw, 132px);
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .steps li > p {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .steps li:last-child > canvas {
+    box-shadow: 0 0 0 6px #17111a, 0 0 0 7.5px rgb(255 205 140 / 0.9), 0 0 24px 8px rgb(255 156 66 / 0.5);
+  }
+}
+
+/* A tablet held upright has room for larger words. */
+@media (min-width: 621px) and (max-width: 860px) and (max-aspect-ratio: 11/10) {
+  .cover :is(.kind, .gist) {
+    font-size: 20px;
+  }
+
+  .gist {
+    margin-top: 14px;
+  }
+
+  .go {
+    margin-top: 20px;
+  }
+
+  .terms {
+    margin-top: 12px;
+  }
+
+  [data-scene="cover"] .under {
+    font-size: calc(18px / var(--s));
+  }
+}
+
+@media (min-width: 500px) and (max-width: 620px), (min-width: 500px) and (max-width: 860px) and (max-aspect-ratio: 11/10) {
+  [data-scene="fool"] main {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  }
+}
+
+/* With height to spare, her phone beside the addresses is as large as anywhere else. */
+@media (min-width: 500px) and (max-width: 860px) and (min-height: 860px) {
+  [data-scene="fool"] main {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  }
+
+  [data-scene="fool"] .stage {
+    min-height: clamp(330px, min(100svh - 400px, 80vw), 660px);
+  }
+}
+
+/* Here the cover's two buttons just fit beside each other. */
+@media (max-width: 370px) {
+  .go {
+    gap: 12px;
+  }
+
+  .go .main {
+    padding-inline: 12px;
+  }
+}
+
+@media (max-width: 340px) {
+  [data-scene="pair"] .acts {
+    justify-content: start;
+  }
+
+  .choice b {
+    font-size: 23px;
+  }
+
+  /* The words take the place of the line above her phone. */
+  [data-scene="stranger"] main:has(.acts > *) #caption {
+    opacity: 0;
+  }
+
+  .go .main {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 384px) {
+  #small {
+    margin-right: -4px; /* its longest line is exactly as wide as the column, and rounding would break it */
+    font-size: 16px;
+  }
+
+  [data-scene="fool"] #small {
+    font-size: 15px;
+  }
+
+  .slip button {
+    min-width: 56px;
+    padding: 0 8px;
+    font-size: 18px;
+  }
+
+  :is([data-scene="draw"], [data-scene="pay"]) .acts {
+    column-gap: 12px;
+  }
+
+  :is([data-scene="draw"], [data-scene="pay"]) .main {
+    padding-inline: 8px;
+  }
+
+  :is(.quiet, .proof),
+  .choice small {
+    font-size: 15px;
+  }
+
+  /* These two are a little wider than their columns here. They may lean into the empty middle. */
+  #links td {
+    text-align: left;
+  }
+
+  #links td:last-child > a {
+    float: right;
+  }
+}
+
+@media (max-width: 384px) and (max-height: 700px) {
+  #source {
+    display: none;
+  }
+
+  .page .moved {
+    display: block;
+  }
+}
+
+/* Small phones, and browsers that keep their bars on screen */
+@media (max-width: 620px) and (max-height: 700px) {
+  :root {
+    --big: clamp(26px, 7.8vw, 34px);
+  }
+
+  /* The cover gives up words before it gives up its picture. */
+  .cover h1 {
+    font-size: clamp(30px, 9.6vw, 38px);
+  }
+
+  .kind {
+    margin-bottom: 3px;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .gist {
+    margin-top: 7px;
+    font-size: 15.5px;
+    line-height: 1.34;
+  }
+
+  .go {
+    margin-top: 12px;
+  }
+
+  .go .main {
+    min-height: 50px;
+  }
+
+  .terms {
+    margin-top: 7px;
+    font-size: min(14px, 3.6vw);
+  }
+
+  .terms i {
+    display: none;
+  }
+
+  header {
+    padding-top: 6px;
+  }
+
+  main {
+    grid-template-rows: calc(48px + var(--big) * var(--lead)) minmax(0, 1fr) 58px auto;
+    padding-top: 56px;
+  }
+
+  [data-scene="pair"] main {
+    padding-top: 56px;
+  }
+
+  [data-scene="pair"] .stage {
+    margin-top: 13px;
+  }
+
+  [data-scene="pair"] .acts {
+    margin-top: 6px;
+  }
+
+  main:has(#links[hidden]) .acts {
+    margin-top: 20px;
+  }
+
+  .pair canvas {
+    margin-bottom: 9px;
+  }
+
+  .pair thead th {
+    padding-bottom: 5px;
+  }
+
+  .pair tbody :is(td, th) {
+    padding-block: 1.5px;
+  }
+
+  .choice {
+    min-height: 60px;
+    margin-bottom: 4px;
+  }
+
+  .choice canvas {
+    width: 62px;
+    height: 62px;
+  }
+
+  #small {
+    margin-top: 6px;
+    font-size: 16px;
+    line-height: 21px;
+  }
+
+  [data-scene="fool"] :is(.stage, .fool) {
+    margin-top: 0;
+  }
+
+  .fool {
+    gap: 10px;
+  }
+
+  .slip h2 {
+    font-size: 15px;
+    line-height: 19px;
+  }
+
+  .slip code {
+    font-size: 13px;
+    line-height: 17px;
+  }
+
+  [data-scene="fool"] .acts {
+    margin-top: 13px;
+  }
+
+  /* Who you are moves up beside the sound button, which keeps only its picture. */
+  .you {
+    position: absolute;
+    inset: 6px calc(var(--margin) + 38px) auto auto;
+    margin: 0;
+    line-height: 44px;
+    pointer-events: none;
+  }
+
+  /* As wide as with the longest of them, so that only the end of it changes. */
+  .you::after {
+    content: "You are her mother";
+    display: block;
+    height: 0;
+    font-weight: 600;
+    visibility: hidden;
+  }
+
+  #sound span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  #sound {
+    min-width: 44px;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 620px) and (max-height: 600px) {
+  [data-scene="cover"] main {
+    padding-top: 51px;
+  }
+
+  .gist {
+    margin-top: 5px;
+  }
+
+  .go {
+    margin-top: 9px;
+  }
+
+  .go .main {
+    min-height: 46px;
+  }
+
+  .terms {
+    margin-top: 5px;
+  }
+
+  [data-scene="cover"] .under {
+    top: calc(100% + 9px / var(--s));
+  }
+
+  /* A stranger's longer sentences need the place of the line over her phone. */
+  [data-scene="stranger"] [data-shot="watch"] .under {
+    opacity: 0;
+  }
+}
